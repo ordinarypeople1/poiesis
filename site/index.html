@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poiesis</title>
+<meta name="description" content="Poiesis — 일상에 필요한 것을 만드는 작은 앱 스튜디오. 사주봄 개발사.">
+<meta property="og:title" content="Poiesis">
+<meta property="og:description" content="일상에 필요한 것을 만드는 작은 앱 스튜디오.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --fg: #111110;
+    --muted: #6b6a66;
+    --rule: #d6d4ce;
+    --inv-bg: #111110;
+    --inv-fg: #f4f3ef;
+    --serif: "Noto Serif KR", "Times New Roman", serif;
+    --sans: "IBM Plex Sans KR", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121211; --fg: #ecebe6; --muted: #8e8c86; --rule: #2c2b29;
+      --inv-bg: #ecebe6; --inv-fg: #121211;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121211; --fg: #ecebe6; --muted: #8e8c86; --rule: #2c2b29;
+    --inv-bg: #ecebe6; --inv-fg: #121211;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--sans); font-weight: 300;
+    font-size: 17px; line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 40px; } }
+
+  .label {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Masthead */
+  header.top { border-bottom: 1px solid var(--fg); }
+  header.top .wrap {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 20px; padding-bottom: 14px; gap: 16px;
+  }
+  .logo { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: .02em; text-decoration: none; }
+  nav { display: flex; gap: 20px; }
+  nav a { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--fg); }
+  @media (max-width: 520px) { nav { gap: 14px; } nav a:nth-child(2) { display: none; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--rule); }
+  .hero .label { margin-bottom: 28px; display: block; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(56px, 13vw, 168px); line-height: .95; letter-spacing: -.03em;
+  }
+  .hero .gloss {
+    display: grid; gap: 24px; margin-top: 48px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 820px) { .hero .gloss { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .hero .def { font-family: var(--serif); font-size: 15px; color: var(--muted); line-height: 1.8; }
+  .hero .def em { font-style: italic; color: var(--fg); }
+  .hero .lead { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.6; font-weight: 400; }
+
+  /* Sections */
+  section.block { padding: 88px 0; border-bottom: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 240px 1fr; gap: 64px; } }
+  .sec-head .num { font-family: var(--mono); font-size: 12px; color: var(--muted); display: block; margin-bottom: 8px; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
+
+  .statement { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 40px); line-height: 1.5; letter-spacing: -.015em; }
+  .statement + p { margin-top: 28px; color: var(--muted); max-width: 640px; }
+
+  ol.principles { list-style: none; border-top: 1px solid var(--fg); }
+  ol.principles li {
+    display: grid; grid-template-columns: 48px 1fr; gap: 8px 16px;
+    padding: 28px 0; border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 820px) { ol.principles li { grid-template-columns: 64px 220px 1fr; gap: 24px; } }
+  ol.principles .n { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
+  ol.principles h3 { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+  ol.principles p { color: var(--muted); grid-column: 2; }
+  @media (min-width: 820px) { ol.principles p { grid-column: 3; } }
+
+  /* Work */
+  .work-card { border: 1px solid var(--fg); }
+  .work-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid var(--fg);
+  }
+  .work-card .body { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .work-card .body { grid-template-columns: 1.1fr 1fr; } }
+  .work-card .mark {
+    background: var(--inv-bg); color: var(--inv-fg);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 28px 24px; min-height: 280px;
+  }
+  .work-card .mark .han { font-family: var(--serif); font-size: clamp(72px, 12vw, 128px); line-height: 1; letter-spacing: -.02em; }
+  .work-card .mark .label { color: inherit; opacity: .6; }
+  .work-card .info { padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .work-card h3 { font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -.01em; }
+  .work-card .info p { color: var(--muted); }
+  .work-card dl { display: grid; grid-template-columns: 88px 1fr; gap: 6px 16px; font-size: 15px; border-top: 1px solid var(--rule); padding-top: 18px; }
+  .work-card dt { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+
+  .store {
+    display: inline-flex; align-items: center; gap: 12px; align-self: flex-start;
+    background: var(--fg); color: var(--bg); text-decoration: none;
+    padding: 14px 22px; font-weight: 500; font-size: 15px;
+    transition: opacity .15s ease;
+  }
+  .store:hover { opacity: .82; }
+  .store:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .store svg { width: 18px; height: 18px; flex: none; }
+  .store .arrow { font-family: var(--mono); }
+
+  .log { list-style: none; margin-top: 56px; border-top: 1px solid var(--fg); }
+  .log li { display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .log time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
+  .log span.muted { color: var(--muted); }
+
+  /* Footer */
+  footer { padding: 56px 0 48px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-end; }
+  footer .big { font-family: var(--serif); font-size: clamp(36px, 7vw, 72px); line-height: 1; letter-spacing: -.02em; }
+  footer .links { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+  footer .links a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer .links a:hover { border-color: var(--fg); }
+  footer .fine { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Poiesis</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#mission">Mission</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#work">Work</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="label">App Studio — Seoul</span>
+      <h1>Poiesis</h1>
+      <div class="gloss">
+        <p class="def"><em>poiesis</em> (ποίησις) — 그리스어로 ‘만들다’. 없던 것을 세상에 내놓는 행위. 플라톤은 이것을 “존재하지 않던 것을 존재로 이끄는 모든 원인”이라 불렀습니다.</p>
+        <p class="lead">우리는 일상에서 자주 열어보게 되는 앱을 만듭니다. 작게 시작해 오래 다듬습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mission">
+    <div class="wrap grid">
+      <div class="sec-head"><span class="num">01</span><h2>사명</h2></div>
+      <div>
+        <p class="statement">오래된 지혜와 지금의 기술을 이어, 사람이 스스로를 이해하는 데 쓰이는 도구를 만든다.</p>
+        <p>사람은 오래전부터 별, 계절, 숫자에 기대어 자신을 들여다봤습니다. Poiesis는 그 전통을 손안의 화면으로 옮깁니다. 겁을 주거나 결정을 대신하지 않고, 생각할 거리를 건네는 것이 목표입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="philosophy">
+    <div class="wrap grid">
+      <div class="sec-head"><span class="num">02</span><h2>철학</h2></div>
+      <ol class="principles">
+        <li>
+          <span class="n">i.</span>
+          <h3>덜어낸다</h3>
+          <p>기능을 더하기 전에 뺄 것을 먼저 찾습니다. 화면 하나에 할 일 하나.</p>
+        </li>
+        <li>
+          <span class="n">ii.</span>
+          <h3>정직하게 만든다</h3>
+          <p>불안을 부추기는 문구, 숨은 결제, 필요 없는 권한 요청을 쓰지 않습니다. 개인정보는 서비스에 필요한 만큼만 다룹니다.</p>
+        </li>
+        <li>
+          <span class="n">iii.</span>
+          <h3>근거를 둔다</h3>
+          <p>해석의 바탕이 되는 원리와 계산 방식을 분명히 하고, 결과가 어디서 왔는지 설명할 수 있게 만듭니다.</p>
+        </li>
+        <li>
+          <span class="n">iv.</span>
+          <h3>오래 다듬는다</h3>
+          <p>출시는 시작입니다. 사용자의 목소리를 듣고 작은 개선을 꾸준히 쌓습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap grid">
+      <div class="sec-head"><span class="num">03</span><h2>만들어온 것</h2></div>
+      <div>
+        <article class="work-card">
+          <div class="meta">
+            <span class="label">No. 001</span>
+            <span class="label">Android · 출시</span>
+          </div>
+          <div class="body">
+            <div class="mark" aria-hidden="true">
+              <span class="label">四柱</span>
+              <span class="han">사주봄</span>
+            </div>
+            <div class="info">
+              <h3>사주봄</h3>
+              <p>태어난 해·월·일·시의 네 기둥으로 나를 읽는 사주 앱. 명리학의 구조를 따라 오늘의 운세와 타고난 성향을 차분한 언어로 풀어냅니다.</p>
+              <dl>
+                <dt>분야</dt><dd>라이프스타일 · 운세</dd>
+                <dt>플랫폼</dt><dd>Android (Google Play)</dd>
+                <dt>상태</dt><dd>서비스 중</dd>
+              </dl>
+              <a class="store" id="store-link" href="https://play.google.com/store/apps/details?id=REPLACE_WITH_PACKAGE_ID" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 8.8 2.6-2.7 3.5 2c.9.5.9 1.7 0 2.2l-3.5 2-2.6-2.7-.9-.8.9-.8ZM5 1l11 6.3-2.4 2.5L5 1Zm0 22 8.6-8.8 2.4 2.5L5 23Z"/></svg>
+                Google Play에서 받기 <span class="arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <ol class="log" aria-label="개발 기록">
+          <li><time>2026</time><span>사주봄 Google Play 출시</span></li>
+          <li><time>Next</time><span class="muted">사주봄 기능 확장과 다음 앱 준비 중</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <p class="big">Make, then<br>make better.</p>
+      <div class="links">
+        <span class="label">Contact</span>
+        <a href="https://github.com/ordinarypeople1/poiesis" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span class="label">© 2026 Poiesis</span>
+      <span class="label">Developer of 사주봄</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
